@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SoulJournal | Editorial Scrapbook</title>
+  
+  <!-- Premium Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dynamic SVG Film Grain Texture overlay -->
+  <div class="film-grain"></div>
+
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-titles">
+        <h1>SoulJournal</h1>
+        <p class="subtitle">An intimate archive of your mind.</p>
+      </div>
+      <div class="header-actions">
+        <!-- Hidden input for file imports -->
+        <input type="file" id="importFile" accept=".json" class="hidden">
+        
+        <button class="icon-btn" id="importBtn" aria-label="Import entries" title="Import Archives">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
+        <button class="icon-btn" id="exportBtn" aria-label="Export entries" title="Export Archives">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        </button>
+        <button class="icon-btn" id="trashBtn" aria-label="View Trash" title="View Archives Trash">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        </button>
+        <button class="icon-btn" id="analyticsBtn" aria-label="Analytics" title="Emotional Analytics">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="3" width="4" height="18"></rect><rect x="10" y="8" width="4" height="13"></rect><rect x="2" y="13" width="4" height="8"></rect></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Aesthetic">
+          <svg id="moonIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="sunIcon" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="search-filter-container">
+      <div class="search-wrapper">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search the archives...">
+      </div>
+      <div class="custom-select-wrapper">
+        <select id="moodFilter" class="mood-filter" aria-label="Filter by mood">
+          <option value="all">Every Emotion</option>
+          <option value="🌿">🌿 Grounded</option>
+          <option value="✨">✨ Inspired</option>
+          <option value="💭">💭 Reflective</option>
+          <option value="🖤">🖤 Melancholy</option>
+          <option value="🥂">🥂 Joyous</option>
+          <option value="🔥">🔥 Passionate</option>
+          <option value="🥀">🥀 Nostalgic</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">🖋️</div>
+      <h2>The canvas remains blank.</h2>
+      <p>Every masterpiece begins with a single, authentic thought.<br>Document your mind.</p>
+    </div>
+
+    <div class="journal-grid" id="journalGrid">
+      <!-- Cards rendered via JavaScript -->
+    </div>
+  </main>
+
+  <!-- Floating Add Button -->
+  <button class="fab" id="addFab" aria-label="Add new entry">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  </button>
+
+  <!-- Add/Edit Entry Modal Bottom Sheet -->
+  <div class="modal-overlay" id="addEditModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Chronicle</h2>
+        <div class="header-actions">
+          <button class="text-btn" id="saveBtn">Publish</button>
+          <button class="icon-btn" id="closeAddEdit" aria-label="Close modal">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+      
+      <div class="modal-body">
+        <input type="text" id="entryTitle" class="input-title" placeholder="A fitting title...">
+        
+        <p class="section-label">State of Mind</p>
+        <div class="mood-selector" id="moodSelector">
+          <button class="mood-option" data-mood="🌿" title="Grounded">🌿</button>
+          <button class="mood-option" data-mood="✨" title="Inspired">✨</button>
+          <button class="mood-option" data-mood="💭" title="Reflective">💭</button>
+          <button class="mood-option" data-mood="🖤" title="Melancholy">🖤</button>
+          <button class="mood-option" data-mood="🥂" title="Joyous">🥂</button>
+          <button class="mood-option" data-mood="🔥" title="Passionate">🔥</button>
+          <button class="mood-option" data-mood="🥀" title="Nostalgic">🥀</button>
+        </div>
+
+        <p class="section-label" style="margin-top: 24px;">The Narrative</p>
+        <textarea id="entryDesc" class="input-desc" placeholder="Pen your thoughts here... Let the ink flow freely."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Entry Modal -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="right-actions">
+          <button class="icon-btn action-edit" id="viewEditBtn" title="Edit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+          </button>
+          <button class="icon-btn action-delete" id="viewDeleteBtn" title="Delete">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
+        </div>
+        <button class="icon-btn" id="closeView" aria-label="Close view">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      
+      <div class="modal-body view-body">
+        <div class="view-header">
+          <span id="viewMood" class="view-mood">✨</span>
+          <h2 id="viewTitle" class="view-title">Untitled</h2>
+        </div>
+        <p id="viewDate" class="view-date">January 1, 2026</p>
+        
+        <div class="view-card-container" id="viewCardStyles">
+          <div class="tape-strip center-tape"></div>
+          <p id="viewDesc" class="view-desc">Description goes here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trash Modal -->
+  <div class="modal-overlay" id="trashModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Discarded</h2>
+        <button class="icon-btn" id="closeTrash" aria-label="Close trash">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="journal-grid" id="trashGrid">
+          <!-- Trashed cards rendered here -->
+        </div>
+        <div id="trashEmptyState" class="empty-state hidden" style="padding: 40px 20px; animation: none;">
+          <div class="empty-icon" style="opacity: 0.4; animation: none;">🗑️</div>
+          <h2>The bin is empty.</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics Dashboard Modal -->
+  <div class="modal-overlay" id="analyticsModal">
+    <div class="modal-content" style="max-width: 800px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Emotional Archive</h2>
+        <button class="icon-btn" id="closeAnalytics" aria-label="Close analytics">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body analytics-body">
+        
+        <div class="time-filter-wrapper">
+          <button class="text-btn time-filter-btn" data-range="week">This Week</button>
+          <button class="text-btn time-filter-btn" data-range="month">This Month</button>
+          <button class="text-btn time-filter-btn active" data-range="all">All Time</button>
+        </div>
+        
+        <div class="insights-container">
+          <div class="insight-card">
+            <span class="insight-label">Dominant State</span>
+            <span class="insight-value" id="insightMood">✨</span>
+            <p class="insight-text" id="insightMoodText">You resonated most with ✨.</p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-label">Total Memories</span>
+            <span class="insight-value primary" id="insightCount">0</span>
+            <p class="insight-text" id="insightCountText">Penned overall.</p>
+          </div>
+        </div>
+        
+        <h3 class="section-label" style="margin-top: 48px; margin-bottom: 24px;">Emotional Spectrum</h3>
+        <div class="chart-container" id="moodChartContainer">
+          <!-- Dynamically generated bars -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Undo Toast -->
+  <div class="toast" id="undoToast">
+    <span class="toast-msg">Memory moved to discard.</span>
+    <button class="text-btn toast-btn" id="undoBtn">Undo</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
